@@ -42,4 +42,3 @@ trip-balance/
 - 中文名：途衡
 - 英文名：Trip Balance
 - 仓库名：`trip-balance`
-
