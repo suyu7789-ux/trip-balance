@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="途衡固定模拟数据交互原型">
+  <title>途衡 Trip Balance - 交互原型</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="#search" aria-label="途衡首页">
+        <span class="brand-mark" aria-hidden="true">途</span>
+        <span><strong>途衡</strong><small>Trip Balance</small></span>
+      </a>
+      <div class="prototype-notice">
+        <strong>固定模拟数据</strong>
+        <span>仅用于流程验证，不代表真实票价或余票</span>
+      </div>
+      <button class="icon-button" id="refresh-all" type="button" title="刷新当前模拟数据" aria-label="刷新当前模拟数据">&#8635;</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="search-band" id="search" aria-labelledby="search-title">
+      <div class="content-width">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">单程 · 单人成人</p>
+            <h1 id="search-title">从北京到瑞金，怎么走更合适？</h1>
+          </div>
+          <p class="city-estimate">未填写具体地址，接驳时间与费用为城市级估算</p>
+        </div>
+
+        <form id="search-form" novalidate>
+          <div class="primary-fields">
+            <label class="field location-field">
+              <span>出发地</span>
+              <input id="origin" name="origin" value="北京" autocomplete="off" required>
+              <small>城市、机场或火车站</small>
+              <em class="field-error" id="origin-error"></em>
+            </label>
+            <button class="swap-button" id="swap-locations" type="button" title="交换出发地和目的地" aria-label="交换出发地和目的地">&#8644;</button>
+            <label class="field location-field">
+              <span>目的地</span>
+              <input id="destination" name="destination" value="瑞金" autocomplete="off" required>
+              <small>城市、机场或火车站</small>
+              <em class="field-error" id="destination-error"></em>
+            </label>
+            <label class="field">
+              <span>出发日期</span>
+              <input id="depart-date" name="departDate" type="date" value="2026-08-18" required>
+            </label>
+            <label class="field scenario-field">
+              <span>测试场景</span>
+              <select id="scenario" name="scenario" aria-describedby="scenario-hint"></select>
+              <small id="scenario-hint">8 个合成标准场景</small>
+            </label>
+            <button class="primary-button search-button" type="submit">搜索路线</button>
+          </div>
+
+          <div class="quick-options">
+            <fieldset>
+              <legend>日期浮动</legend>
+              <div class="segmented" data-group="flexDays">
+                <label><input type="radio" name="flexDays" value="0" checked><span>不浮动</span></label>
+                <label><input type="radio" name="flexDays" value="1"><span>前后 1 天</span></label>
+                <label><input type="radio" name="flexDays" value="2"><span>前后 2 天</span></label>
+                <label><input type="radio" name="flexDays" value="3"><span>前后 3 天</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>主要偏好</legend>
+              <div class="segmented" data-group="preference">
+                <label><input type="radio" name="preference" value="balanced" checked><span>均衡</span></label>
+                <label><input type="radio" name="preference" value="cheap"><span>省钱</span></label>
+                <label><input type="radio" name="preference" value="fast"><span>时间</span></label>
+                <label><input type="radio" name="preference" value="comfort"><span>舒适</span></label>
+                <label><input type="radio" name="preference" value="safe"><span>稳妥</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <details class="advanced" id="advanced-options">
+            <summary>
+              <span>高级限制</span>
+              <span class="constraint-summary" id="constraint-summary">预算 ¥2,000 · 最多 2 次换乘 · 二等座</span>
+            </summary>
+            <div class="advanced-grid">
+              <label class="field">
+                <span>预算上限（人民币）</span>
+                <input id="budget" name="budget" type="number" min="100" max="10000" step="50" value="2000">
+              </label>
+              <label class="field">
+                <span>最早出发</span>
+                <input id="earliest" name="earliest" type="time" value="06:00">
+              </label>
+              <label class="field">
+                <span>最晚到达</span>
+                <input id="latest" name="latest" type="time" value="23:30">
+              </label>
+              <label class="field">
+                <span>最低座席</span>
+                <select id="min-seat" name="minSeat">
+                  <option value="second">二等座 / 经济舱</option>
+                  <option value="hard-sleeper">硬卧 / 经济舱</option>
+                  <option value="any-seat">任意有座席</option>
+                </select>
+              </label>
+              <fieldset>
+                <legend>最大换乘次数</legend>
+                <div class="segmented compact" data-group="maxTransfers">
+                  <label><input type="radio" name="maxTransfers" value="0"><span>0</span></label>
+                  <label><input type="radio" name="maxTransfers" value="1"><span>1</span></label>
+                  <label><input type="radio" name="maxTransfers" value="2" checked><span>2</span></label>
+                </div>
+              </fieldset>
+              <div class="toggle-grid" aria-label="可接受条件">
+                <label class="toggle"><input id="allow-night" type="checkbox" checked><span>接受夜间出行</span></label>
+                <label class="toggle"><input id="allow-cross-station" type="checkbox" checked><span>接受跨站换乘</span></label>
+                <label class="toggle"><input id="allow-independent" type="checkbox" checked><span>接受独立票</span></label>
+                <label class="toggle"><input id="allow-standing" type="checkbox"><span>接受无座</span></label>
+              </div>
+            </div>
+          </details>
+        </form>
+      </div>
+    </section>
+
+    <section class="progress-band is-hidden" id="search-progress" aria-live="polite">
+      <div class="content-width">
+        <div class="progress-header">
+          <div><p class="eyebrow">正在搜索</p><h2>组合并验证可执行路线</h2></div>
+          <button class="text-button" id="cancel-search" type="button">取消</button>
+        </div>
+        <ol class="progress-steps" id="progress-steps"></ol>
+      </div>
+    </section>
+
+    <section class="results-band is-hidden" id="results" aria-labelledby="results-title">
+      <div class="content-width">
+        <div class="results-header">
+          <div>
+            <p class="eyebrow" id="result-date-range">2026-08-18</p>
+            <h2 id="results-title">北京到瑞金</h2>
+            <p class="results-meta" id="results-meta"></p>
+          </div>
+          <div class="header-actions">
+            <label class="sort-control">排序
+              <select id="sort-results">
+                <option value="recommended">推荐</option>
+                <option value="price">总价</option>
+                <option value="duration">总时长</option>
+                <option value="departure">出发时间</option>
+                <option value="transfers">换乘次数</option>
+                <option value="risk">风险</option>
+              </select>
+            </label>
+            <button class="secondary-button" id="modify-search" type="button">修改条件</button>
+          </div>
+        </div>
+
+        <div id="status-messages" aria-live="polite"></div>
+        <div class="scenario-summary" id="scenario-summary"></div>
+
+        <div class="representative-heading">
+          <div><p class="eyebrow">代表性方案</p><h3>值得优先比较的路线</h3></div>
+          <p id="filter-summary"></p>
+        </div>
+        <div class="route-list" id="route-list"></div>
+        <div class="empty-state is-hidden" id="empty-state"></div>
+      </div>
+    </section>
+
+    <section class="compare-band is-hidden" id="compare-view" aria-labelledby="compare-title">
+      <div class="content-width">
+        <div class="view-heading">
+          <button class="back-button" id="close-compare" type="button">&#8592; 返回结果</button>
+          <div><p class="eyebrow">路线对比</p><h2 id="compare-title">比较真实代价</h2></div>
+        </div>
+        <div class="mobile-compare-tabs" id="mobile-compare-tabs" role="tablist"></div>
+        <div class="comparison-table" id="comparison-table"></div>
+      </div>
+    </section>
+
+    <section class="detail-band is-hidden" id="detail-view" aria-labelledby="detail-title">
+      <div class="content-width">
+        <div class="view-heading">
+          <button class="back-button" id="close-detail" type="button">&#8592; 返回结果</button>
+          <div><p class="eyebrow">路线详情</p><h2 id="detail-title">连续行程</h2></div>
+        </div>
+        <div id="detail-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="compare-tray is-hidden" id="compare-tray" aria-live="polite">
+    <div>
+      <strong><span id="compare-count">0</span>/3 条路线</strong>
+      <span id="compare-names">选择 2 至 3 条路线进行比较</span>
+    </div>
+    <button class="primary-button" id="open-compare" type="button" disabled>开始对比</button>
+  </aside>
+
+  <div class="toast is-hidden" id="toast" role="status"></div>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog">
+      <h2>前往出票渠道前</h2>
+      <p>本原型没有连接任何供应商。价格、余票和座席均为固定模拟数据，实际信息应以出票渠道为准。</p>
+      <div class="dialog-actions">
+        <button class="secondary-button" value="cancel">返回</button>
+        <button class="primary-button" value="confirm">知道了</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="mock-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
