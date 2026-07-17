@@ -3,7 +3,7 @@ window.PROTOTYPE_DATA = (() => {
     flightDirect: [
       { time: "07:10-08:00", type: "接驳估算", title: "北京市区 → 北京大兴机场", detail: "城市级估算 · 地铁 / 出租车", price: "¥25-70" },
       { time: "08:00-09:25", type: "候机", title: "建议提前到达", detail: "值机、安检与登机", price: "—" },
-      { time: "09:25-12:15", type: "航班", title: "北京大兴 PKX → 瑞金 RWN", detail: "经济舱 · 模拟航班 TB101", price: "¥1,760" },
+      { time: "09:25-12:15", type: "航班", title: "北京大兴 PKX → 瑞金 JRJ", detail: "经济舱 · 模拟航班 TB101", price: "¥1,760" },
       { time: "12:15-13:25", type: "接驳估算", title: "瑞金机场 → 瑞金市区", detail: "城市级估算 · 巴士 / 出租车", price: "¥30-50" }
     ],
     railDirect: [
